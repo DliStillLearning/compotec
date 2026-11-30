@@ -17,7 +17,7 @@ ab_k1:'Established',ab_v1:'1994, privately owned',ab_k2:'Business',ab_v2:'Plasti
 pc1:'Household',pc2:'Healthcare',pc3:'Healthcare',pc4:'Industrial',pc5:'Housing',pc6:'Packaging',ft_c:'Contact',ft_r:'All rights reserved.',n_about:'About Us',n_fac:'Facility',n_prod:'Product',n_contact:'Contact Us',
 h_tag:'Plastic & synthetic rubber components since 1994',h_title:'Precision injection molding, built in Bogor.',h_sub:'From mold design to finished components, we deliver to international quality standards.',h_cta1:'View products',h_cta2:'Contact us',
 a_h:'Three decades of precision manufacturing.',a_p1:'PT. Compotec International is a private-owned manufacturer of plastic and synthetic rubber components, founded in 1994.',a_p2:'With more than 30 years of experience in injection molding and mold making, we design, develop and produce components in commodity, engineering and high-performance plastics, as well as thermoplastic rubber.',a_p3:'As an ISO 9001:2015, GMP and Halal certified company, we continuously improve our quality management system.',
-s1:'Year founded',s2:'Years of experience',s3:'Certifications: ISO 9001:2015, GMP, Halal',
+s1:'Year founded',s2:'Years of experience',s3:'Certifications: ISO 9001:2015, GMP, Halal',pr_h:'Product range',pr_s:'Share of our products by industry sector.',pr_1:'Packaging',pr_2:'Automotive',pr_3:'Industrial',pr_4:'Electrical & Electronic',v_h:'Company overview',v_yt:'Watch on YouTube',v_play:'Play video',
 f_h:'Our facility',f1:'Plastics injection molding',f1d:'Injection molding machines running commodity to high-performance resins.',f2:'Mold shop',f2d:'CNC machining for in-house mold production.',f3:'Clean room',f3d:'Controlled production area for hygiene-sensitive components.',f4:'Product development & design',f4d:'3D design of parts and molds before any steel is cut.',
 p_h:'Product portfolio',p_sub:'Components made to customer drawings and specifications.',more:'View details',
 p1:'Foldable Fork & Spoon',p1d:'Compact foldable cutlery, injection molded for everyday and travel use.',p1x:'Foldable, space-saving design|Lightweight molded plastic|Available in several colors',
@@ -35,7 +35,7 @@ ab_k1:'Berdiri',ab_v1:'1994, kepemilikan saham pribadi',ab_k2:'Bidang usaha',ab_
 pc1:'Rumah tangga',pc2:'Kesehatan',pc3:'Kesehatan',pc4:'Industri',pc5:'Housing',pc6:'Kemasan',ft_c:'Kontak',ft_r:'Hak cipta dilindungi.',n_about:'Tentang Kami',n_fac:'Fasilitas',n_prod:'Produk',n_contact:'Kontak',
 h_tag:'Komponen plastik & karet sintetis sejak 1994',h_title:'Injection molding presisi, dari Bogor.',h_sub:'Dari desain mold hingga komponen jadi, kami memasok dengan standar kualitas internasional.',h_cta1:'Lihat produk',h_cta2:'Hubungi kami',
 a_h:'Tiga dekade manufaktur presisi.',a_p1:'PT. Compotec International adalah perusahaan dengan kepemilikan saham pribadi yang memproduksi komponen plastik dan karet sintetis sejak tahun 1994.',a_p2:'Dengan pengalaman lebih dari 30 tahun di bidang injection molding dan pembuatan mold, kami mendesain, mengembangkan dan memproduksi komponen dari plastik komoditas, plastik teknik dan plastik performa tinggi, serta karet termoplastik.',a_p3:'Sebagai perusahaan bersertifikat ISO 9001:2015, GMP dan Halal, kami terus meningkatkan sistem manajemen mutu secara berkesinambungan.',
-s1:'Tahun berdiri',s2:'Tahun pengalaman',s3:'Sertifikasi: ISO 9001:2015, GMP, Halal',
+s1:'Tahun berdiri',s2:'Tahun pengalaman',s3:'Sertifikasi: ISO 9001:2015, GMP, Halal',pr_h:'Rentang produk',pr_s:'Porsi produk kami berdasarkan sektor industri.',pr_1:'Kemasan',pr_2:'Otomotif',pr_3:'Industrial',pr_4:'Elektrikal & Elektronik',v_h:'Profil perusahaan',v_yt:'Tonton di YouTube',v_play:'Putar video',
 f_h:'Fasilitas kami',f1:'Injection molding plastik',f1d:'Mesin injeksi untuk resin komoditas hingga performa tinggi.',f2:'Mold shop',f2d:'Permesinan CNC untuk produksi mold sendiri.',f3:'Clean room',f3d:'Area produksi terkontrol untuk komponen yang sensitif terhadap higienitas.',f4:'Pengembangan & desain produk',f4d:'Desain 3D part dan mold sebelum proses pembuatan dimulai.',
 p_h:'Portofolio produk',p_sub:'Komponen dibuat sesuai gambar dan spesifikasi pelanggan.',more:'Lihat detail',
 p1:'Sendok Garpu Lipat',p1d:'Sendok dan garpu lipat yang ringkas, hasil injection molding untuk penggunaan harian dan bepergian.',p1x:'Desain lipat hemat tempat|Plastik cetak yang ringan|Tersedia dalam beberapa warna',
@@ -113,6 +113,13 @@ pm.addEventListener('close',()=>document.documentElement.classList.remove('lock'
 pm.addEventListener('click',e=>{if(e.target===pm)pm.close()});
 $('.x').onclick=()=>pm.close();
 $('#pmq').onclick=e=>{e.preventDefault();pm.close();$('#fm').value=t('q_pre')+t('p'+(pk+1));$('#contact').scrollIntoView({behavior:'smooth'})};
+
+/* ===== Video YouTube (baru dimuat saat diklik, jadi web tetap ringan) ===== */
+const yt=$('#yt');
+if(yt){yt.querySelector('.vid-btn').addEventListener('click',()=>{const f=document.createElement('iframe');
+ f.src='https://www.youtube-nocookie.com/embed/'+yt.dataset.id+'?autoplay=1&rel=0&playsinline=1';f.title='COMPOTEC overview 2019';
+ f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ yt.replaceChildren(f)})}
 
 /* ===== Bahasa ===== */
 function setLang(l){lang=l;document.documentElement.lang=l;
