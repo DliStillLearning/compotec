@@ -157,12 +157,12 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classLis
 const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.style.setProperty('--d',D);e.target.classList.toggle('in',e.isIntersecting)}),{root:main,rootMargin:'-15% 0px -15% 0px',threshold:0});
 secs.forEach(s=>io.observe(s));
 function act(){const m=innerHeight/2,s=secs.find(x=>{const r=x.getBoundingClientRect();return r.top<=m&&r.bottom>m});if(s)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+s.id))}
-const hd=$('header'),bar=$('#bar');
+const hd=$('header');
 const START_YEAR=2026,Y=new Date().getFullYear();
 $('#yr').textContent=Y>START_YEAR?`${START_YEAR}–${Y}`:START_YEAR;
 function onScroll(){const y=main.scrollTop,dy=y-last;if(Math.abs(dy)>3){D=dy>0?1:-1;last=y}
  hd.classList.toggle('solid',y>40);
- bar.style.transform=`scaleX(${Math.min(1,y/Math.max(1,main.scrollHeight-main.clientHeight))})`;act()}
+ act()}
 main.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ===== Peta ===== */
