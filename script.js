@@ -6,7 +6,9 @@ const FORM_ENDPOINT='';            // isi URL Formspree dsb. agar form kirim lan
 const PRODUCT_PER_VIEW_MOBILE=2;   // jumlah produk terlihat saat di HP
 const AUTO_EVERY=3800,AUTO_RESUME=2200; // jeda slide otomatis & jeda setelah geser manual (ms)
 const IMG=['foldable-fork-spoon','pipet-drop','pot-urin','bush-diaphragm','cover-shoulder','caps'];
-const MAPQ={f:'Jl. Neglasari 2 No. 6, Ciparigi, Bogor Utara, Bogor 16157',o:'Business Park Kebon Jeruk, Jl. Raya Meruya Ilir No. 88, Jakarta Barat 11620'};
+const MAPQ={f:'PT Compotec International, Jl. Neglasari 2 No. 6, Ciparigi, Bogor Utara, Kota Bogor 16157',o:'Business Park Kebon Jeruk, Jl. Raya Meruya Ilir No. 88, Jakarta Barat 11620'};
+/* Opsional: tempel link embed dari Google Maps (Share > Embed a map > src) supaya titik pasti tepat. Kosongkan kalau tidak dipakai. */
+const MAPEMBED={f:'',o:''};
 
 /* ===== TEKS (EN / ID) – detail produk bisa diedit di sini ===== */
 const T={
@@ -138,7 +140,7 @@ function onScroll(){const y=main.scrollTop,dy=y-last;if(Math.abs(dy)>3){D=dy>0?1
 main.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ===== Peta ===== */
-function setMap(k){const q=encodeURIComponent(MAPQ[k]);$('#mframe').src='https://www.google.com/maps?q='+q+'&output=embed';$('#mlink').href='https://www.google.com/maps/search/?api=1&query='+q;$$('.mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===k))}
+function setMap(k){const q=encodeURIComponent(MAPQ[k]);$('#mframe').src=MAPEMBED[k]||'https://www.google.com/maps?q='+q+'&output=embed';$('#mlink').href='https://www.google.com/maps/search/?api=1&query='+q;$$('.mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===k))}
 $$('.mtabs button').forEach(b=>b.onclick=()=>setMap(b.dataset.m));setMap('f');
 
 /* ===== Form kontak ===== */
