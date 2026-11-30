@@ -62,7 +62,16 @@ dialog .btn.wa:hover{background:#256b4c}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5),0 8px 24px rgba(0,0,0,.3)}70%,100%{box-shadow:0 0 0 16px rgba(37,211,102,0),0 8px 24px rgba(0,0,0,.3)}}
 
 /* hero */
-#home{background:linear-gradient(100deg,rgba(10,34,82,.97) 38%,rgba(10,34,82,.55)),url(images/facility-design.jpg) center/cover}
+#home{background:var(--navy)}
+/* hero: 2 foto bergeser masuk/keluar (looping), overlay biru kiri tetap sama seperti sebelumnya */
+.hero-bg{position:absolute;inset:0;overflow:hidden;z-index:0}
+.hero-bg::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,rgba(10,34,82,.97) 38%,rgba(10,34,82,.55))}
+#home .wrap{position:relative;z-index:1}
+.hs{position:absolute;inset:74px 0 0 0;background-size:cover;background-position:100% 50%;background-repeat:no-repeat;will-change:transform;backface-visibility:hidden}
+.hs1{background-image:url(images/hero-factory.jpg);animation:heroA 12s infinite}
+.hs2{background-image:url(images/hero-edm.jpg);background-position:80% 50%;transform:translate3d(100%,0,0);animation:heroB 12s infinite}
+@keyframes heroA{0%,42%{transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.65,0,.25,1)}50%{transform:translate3d(-100%,0,0)}50.01%,92%{transform:translate3d(100%,0,0);animation-timing-function:cubic-bezier(.65,0,.25,1)}100%{transform:translate3d(0,0,0)}}
+@keyframes heroB{0%,42%{transform:translate3d(100%,0,0);animation-timing-function:cubic-bezier(.65,0,.25,1)}50%,92%{transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.65,0,.25,1)}100%{transform:translate3d(-100%,0,0)}}
 #home p{font-size:1.2rem;color:#dbe7fb}
 .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .badges span{border:1px solid #4b6cae;border-radius:8px;padding:6px 14px;font-weight:600;font-size:.9rem;color:#cfe0fb}
