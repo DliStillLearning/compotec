@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const WA='6285100147499',TO='r.darmawan@compotec.net';
 const FORM_ENDPOINT='';            // isi URL Formspree dsb. agar form kirim langsung
 const PRODUCT_PER_VIEW_MOBILE=2;   // jumlah produk terlihat saat di HP
-const AUTO_EVERY=3800,AUTO_RESUME=2200; // jeda slide otomatis & jeda setelah geser manual (ms)
+const AUTO_EVERY=3800,AUTO_RESUME=2500; // interval slide otomatis & diam setelah klik/geser manual, lalu lanjut jalan lagi (ms)
 const IMG=['foldable-fork-spoon','pipet-drop','pot-urin','bush-diaphragm','cover-shoulder','caps'];
 const MAPQ={f:'PT Compotec International, Jl. Neglasari 2 No. 6, Ciparigi, Bogor Utara, Kota Bogor 16157',o:'Business Park Kebon Jeruk, Jl. Raya Meruya Ilir No. 88, Jakarta Barat 11620'};
 /* Opsional: tempel link embed dari Google Maps (Share > Embed a map > src) supaya titik pasti tepat. Kosongkan kalau tidak dipakai. */
@@ -67,7 +67,6 @@ class Slider{
    this.sched(this.o.resume)};
   vp.addEventListener('pointerup',end);vp.addEventListener('pointercancel',end);
   vp.addEventListener('click',e=>{if(this.moved){e.stopPropagation();e.preventDefault();this.moved=0}},true);
-  this.r.addEventListener('mouseenter',()=>this.hov=1);this.r.addEventListener('mouseleave',()=>{this.hov=0;this.sched(this.o.resume)});
   this.r.querySelector('.prev')?.addEventListener('click',()=>this.man(-1));
   this.r.querySelector('.next')?.addEventListener('click',()=>this.man(1));
   new IntersectionObserver(([e])=>this.vis=e.isIntersecting).observe(this.r)}
@@ -84,7 +83,7 @@ class Slider{
  jump(k){if(!this.on||this.busy)return;const tr=this.tr;tr.style.transition='none';let g=0;
   while(+tr.children[1].dataset.k!==k&&g++<30)tr.append(tr.firstElementChild);tr.style.transform=`translateX(${-this.step}px)`;this.o.change(k,1);this.sched(this.o.resume)}
  sched(ms){clearTimeout(this.timer);if(!this.on||RM.matches)return;
-  this.timer=setTimeout(()=>{if(this.vis&&!this.hov&&!document.hidden&&!$('dialog[open]'))this.go(1);this.sched(this.o.every)},ms)}
+  this.timer=setTimeout(()=>{if(this.vis&&!document.hidden&&!$('dialog[open]'))this.go(1);this.sched(this.o.every)},ms)}
 }
 
 /* ===== Facility: carousel + teks di bawah ===== */
