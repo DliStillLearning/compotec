@@ -10,9 +10,11 @@ const MAPQ={f:'Jl. Neglasari 2 No. 6, Ciparigi, Bogor Utara, Bogor 16157',o:'Bus
 
 /* ===== TEKS (EN / ID) – detail produk bisa diedit di sini ===== */
 const T={
-en:{n_home:'Home',n_about:'About Us',n_fac:'Facility',n_prod:'Product',n_contact:'Contact Us',
-h_tag:'Plastic & synthetic rubber components since 1994',h_title:'Precision injection molding, built in Bogor.',h_sub:'From mold design to finished components, we deliver to international quality standards.',h_cta1:'View products',h_cta2:'Contact us',
-a_h:'About us',a_p1:'PT. Compotec International is a private-owned manufacturer of plastic and synthetic rubber components, founded in 1994.',a_p2:'With more than 30 years of experience in injection molding and mold making, we design, develop and produce components in commodity, engineering and high-performance plastics, as well as thermoplastic rubber.',a_p3:'As an ISO 9001:2015, GMP and Halal certified company, we continuously improve our quality management system.',
+en:{n_home:'Home',e_about:'Company Profile',e_fac:'Facilities',e_prod:'Products',e_contact:'Get in touch',h_cap:'Injection molding facility, Bogor',
+ab_k1:'Established',ab_v1:'1994, privately owned',ab_k2:'Business',ab_v2:'Plastic and synthetic rubber components; injection molding and mold making',ab_k3:'Materials',ab_v3:'Commodity, engineering and high-performance plastics; thermoplastic rubber',ab_k4:'Certification',ab_v4:'ISO 9001:2015 · GMP · Halal',ab_k5:'Locations',ab_v5:'Factory in Bogor, office in Jakarta',
+pc1:'Household',pc2:'Healthcare',pc3:'Healthcare',pc4:'Industrial',pc5:'Housing',pc6:'Packaging',ft_c:'Contact',ft_r:'All rights reserved.',n_about:'About Us',n_fac:'Facility',n_prod:'Product',n_contact:'Contact Us',
+h_tag:'Est. 1994 · Bogor, Indonesia',h_title:'Precision injection molding, built in Bogor.',h_sub:'From mold design to finished components, we deliver to international quality standards.',h_cta1:'View products',h_cta2:'Contact us',
+a_h:'Three decades of precision manufacturing.',a_p1:'PT. Compotec International is a private-owned manufacturer of plastic and synthetic rubber components, founded in 1994.',a_p2:'With more than 30 years of experience in injection molding and mold making, we design, develop and produce components in commodity, engineering and high-performance plastics, as well as thermoplastic rubber.',a_p3:'As an ISO 9001:2015, GMP and Halal certified company, we continuously improve our quality management system.',
 s1:'Year founded',s2:'Years of experience',s3:'Certifications: ISO 9001:2015, GMP, Halal',
 f_h:'Our facility',f1:'Plastics injection molding',f1d:'Injection molding machines running commodity to high-performance resins.',f2:'Mold shop',f2d:'CNC machining for in-house mold production.',f3:'Clean room',f3d:'Controlled production area for hygiene-sensitive components.',f4:'Product development & design',f4d:'3D design of parts and molds before any steel is cut.',
 p_h:'Product portfolio',p_sub:'Components made to customer drawings and specifications.',more:'View details',
@@ -26,9 +28,11 @@ sp_l1:'Manufacturer',sp_v1:'PT. Compotec International (since 1994)',sp_l2:'Qual
 pm_q:'Request a quote',pm_w:'Ask via WhatsApp',q_pre:'I would like to request a quotation for: ',
 c_h:'Contact us',c_f:'Factory',c_o:'Office',fm_n:'Name',fm_e:'Email',fm_c:'Company',fm_p:'Phone / WhatsApp',fm_m:'Message',fm_s:'Send message',fm_w:'Send via WhatsApp',v_req:'This field is required.',v_mail:'Enter a valid email address.',ok:'Thank you. We will reply soon.',sending:'Sending…',fail:'Could not send. Please try WhatsApp or email.',mail_open:'Opening your email app…',
 wa_t:'Chat with us',wa_msg:'Hello PT. Compotec International, I would like to inquire about your products.',wa_prod:'Hello, I am interested in: '},
-id:{n_home:'Beranda',n_about:'Tentang Kami',n_fac:'Fasilitas',n_prod:'Produk',n_contact:'Kontak',
-h_tag:'Komponen plastik & karet sintetis sejak 1994',h_title:'Injection molding presisi, dari Bogor.',h_sub:'Dari desain mold hingga komponen jadi, kami memasok dengan standar kualitas internasional.',h_cta1:'Lihat produk',h_cta2:'Hubungi kami',
-a_h:'Tentang kami',a_p1:'PT. Compotec International adalah perusahaan dengan kepemilikan saham pribadi yang memproduksi komponen plastik dan karet sintetis sejak tahun 1994.',a_p2:'Dengan pengalaman lebih dari 30 tahun di bidang injection molding dan pembuatan mold, kami mendesain, mengembangkan dan memproduksi komponen dari plastik komoditas, plastik teknik dan plastik performa tinggi, serta karet termoplastik.',a_p3:'Sebagai perusahaan bersertifikat ISO 9001:2015, GMP dan Halal, kami terus meningkatkan sistem manajemen mutu secara berkesinambungan.',
+id:{n_home:'Beranda',e_about:'Profil Perusahaan',e_fac:'Fasilitas',e_prod:'Produk',e_contact:'Hubungi kami',h_cap:'Fasilitas injection molding, Bogor',
+ab_k1:'Berdiri',ab_v1:'1994, kepemilikan saham pribadi',ab_k2:'Bidang usaha',ab_v2:'Komponen plastik dan karet sintetis; injection molding dan pembuatan mold',ab_k3:'Material',ab_v3:'Plastik komoditas, teknik dan performa tinggi; karet termoplastik',ab_k4:'Sertifikasi',ab_v4:'ISO 9001:2015 · GMP · Halal',ab_k5:'Lokasi',ab_v5:'Pabrik di Bogor, kantor di Jakarta',
+pc1:'Rumah tangga',pc2:'Kesehatan',pc3:'Kesehatan',pc4:'Industri',pc5:'Housing',pc6:'Kemasan',ft_c:'Kontak',ft_r:'Hak cipta dilindungi.',n_about:'Tentang Kami',n_fac:'Fasilitas',n_prod:'Produk',n_contact:'Kontak',
+h_tag:'Sejak 1994 · Bogor, Indonesia',h_title:'Injection molding presisi, dari Bogor.',h_sub:'Dari desain mold hingga komponen jadi, kami memasok dengan standar kualitas internasional.',h_cta1:'Lihat produk',h_cta2:'Hubungi kami',
+a_h:'Tiga dekade manufaktur presisi.',a_p1:'PT. Compotec International adalah perusahaan dengan kepemilikan saham pribadi yang memproduksi komponen plastik dan karet sintetis sejak tahun 1994.',a_p2:'Dengan pengalaman lebih dari 30 tahun di bidang injection molding dan pembuatan mold, kami mendesain, mengembangkan dan memproduksi komponen dari plastik komoditas, plastik teknik dan plastik performa tinggi, serta karet termoplastik.',a_p3:'Sebagai perusahaan bersertifikat ISO 9001:2015, GMP dan Halal, kami terus meningkatkan sistem manajemen mutu secara berkesinambungan.',
 s1:'Tahun berdiri',s2:'Tahun pengalaman',s3:'Sertifikasi: ISO 9001:2015, GMP, Halal',
 f_h:'Fasilitas kami',f1:'Injection molding plastik',f1d:'Mesin injeksi untuk resin komoditas hingga performa tinggi.',f2:'Mold shop',f2d:'Permesinan CNC untuk produksi mold sendiri.',f3:'Clean room',f3d:'Area produksi terkontrol untuk komponen yang sensitif terhadap higienitas.',f4:'Pengembangan & desain produk',f4d:'Desain 3D part dan mold sebelum proses pembuatan dimulai.',
 p_h:'Portofolio produk',p_sub:'Komponen dibuat sesuai gambar dan spesifikasi pelanggan.',more:'Lihat detail',
@@ -125,7 +129,14 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classLis
 const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.style.setProperty('--d',D);e.target.classList.toggle('in',e.isIntersecting)}),{root:main,rootMargin:'-15% 0px -15% 0px',threshold:0});
 secs.forEach(s=>io.observe(s));
 function act(){const m=innerHeight/2,s=secs.find(x=>{const r=x.getBoundingClientRect();return r.top<=m&&r.bottom>m});if(s)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+s.id))}
-main.addEventListener('scroll',()=>{const y=main.scrollTop;if(y!==last)D=y>last?1:-1;last=y;act()},{passive:true});act();
+const hd=$('header'),bar=$('#bar');
+const START_YEAR=2026,Y=new Date().getFullYear();
+$('#yr').textContent=Y>START_YEAR?`${START_YEAR}–${Y}`:START_YEAR;
+function onScroll(){const y=main.scrollTop,dy=y-last;if(Math.abs(dy)>3){D=dy>0?1:-1;last=y}
+ hd.classList.toggle('solid',y>40);
+ hd.classList.toggle('hide',D>0&&y>320&&!nav.classList.contains('open'));
+ bar.style.transform=`scaleX(${Math.min(1,y/Math.max(1,main.scrollHeight-main.clientHeight))})`;act()}
+main.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ===== Peta ===== */
 function setMap(k){const q=encodeURIComponent(MAPQ[k]);$('#mframe').src='https://www.google.com/maps?q='+q+'&output=embed';$('#mlink').href='https://www.google.com/maps/search/?api=1&query='+q;$$('.mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===k))}
@@ -140,5 +151,4 @@ function body(){const f=new FormData(cf);return `${t('fm_n')}: ${f.get('name')}\
 cf.addEventListener('submit',async ev=>{ev.preventDefault();if(cf.website.value)return;if(!check()){cf.querySelector('.bad').focus();return}
  if(FORM_ENDPOINT){fs.textContent=t('sending');try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:new FormData(cf)});if(!r.ok)throw 0;cf.reset();fs.textContent=t('ok')}catch(e){fs.textContent=t('fail')}}
  else{fs.textContent=t('mail_open');location.href='mailto:'+TO+'?subject='+encodeURIComponent('Website inquiry – '+cf.name.value)+'&body='+encodeURIComponent(body())}});
-$('#wab').onclick=()=>{if(!check())return;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(body()),'_blank','noopener')};
 })();

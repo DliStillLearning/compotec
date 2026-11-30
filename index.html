@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,6 +22,7 @@
   <div class="lang"><button data-l="en">EN</button><button data-l="id" class="on">ID</button></div>
   <button class="burger" id="bg" aria-label="Menu"><span></span><span></span></button>
  </div>
+ <i class="bar" id="bar"></i>
 </header>
 <div class="dots"><a href="#home"></a><a href="#about"></a><a href="#works"></a><a href="#product"></a><a href="#contact"></a></div>
 
@@ -31,81 +32,102 @@
 </a>
 
 <main id="main">
-<section id="home"><div class="wrap">
- <p class="rv" style="--i:0;color:var(--sky);font-weight:600" data-i="h_tag"></p>
- <h1 class="rv" style="--i:1" data-i="h_title"></h1>
- <p class="rv" style="--i:2" data-i="h_sub"></p>
- <div class="rv" style="--i:3"><a class="btn" href="#product" data-i="h_cta1"></a><a class="btn ghost" href="#contact" data-i="h_cta2"></a></div>
- <div class="badges rv" style="--i:4"><span>ISO 9001:2015</span><span>GMP</span><span>Halal</span></div>
+<section id="home"><div class="wrap hero">
+ <div class="hero-t">
+  <p class="eyebrow lt rv" data-i="h_tag"></p>
+  <h1 class="rv" style="--i:1" data-i="h_title"></h1>
+  <p class="lead rv" style="--i:2" data-i="h_sub"></p>
+  <div class="rv" style="--i:3"><a class="btn" href="#product" data-i="h_cta1"></a><a class="btn ghost" href="#contact" data-i="h_cta2"></a></div>
+  <ul class="badges rv" style="--i:4"><li>ISO 9001:2015</li><li>GMP</li><li>Halal</li></ul>
+ </div>
+ <figure class="hero-img rv" style="--i:2"><img src="images/facility-injection.jpg" alt=""><figcaption data-i="h_cap"></figcaption></figure>
 </div></section>
 
-<section id="about"><div class="wrap cols">
- <div>
-  <h2 class="rv" data-i="a_h"></h2>
-  <p class="rv" style="--i:1" data-i="a_p1"></p>
-  <p class="rv" style="--i:2" data-i="a_p2"></p>
-  <p class="rv" style="--i:3" data-i="a_p3"></p>
+<section id="about"><div class="wrap">
+ <p class="eyebrow rv" data-i="e_about"></p>
+ <div class="ab">
+  <div>
+   <h2 class="rv" style="--i:1" data-i="a_h"></h2>
+   <p class="rv" style="--i:2" data-i="a_p1"></p>
+   <p class="rv" style="--i:3" data-i="a_p2"></p>
+   <p class="rv" style="--i:4" data-i="a_p3"></p>
+  </div>
+  <dl class="facts rv" style="--i:3">
+   <div><dt data-i="ab_k1"></dt><dd data-i="ab_v1"></dd></div>
+   <div><dt data-i="ab_k2"></dt><dd data-i="ab_v2"></dd></div>
+   <div><dt data-i="ab_k3"></dt><dd data-i="ab_v3"></dd></div>
+   <div><dt data-i="ab_k4"></dt><dd data-i="ab_v4"></dd></div>
+   <div><dt data-i="ab_k5"></dt><dd data-i="ab_v5"></dd></div>
+  </dl>
  </div>
- <div class="stats">
-  <div class="stat rv" style="--i:2"><b>1994</b><span data-i="s1"></span></div>
-  <div class="stat rv" style="--i:3"><b>30+</b><span data-i="s2"></span></div>
-  <div class="stat rv" style="--i:4"><b>3</b><span data-i="s3"></span></div>
+ <div class="figs rv" style="--i:4">
+  <div><b>1994</b><span data-i="s1"></span></div>
+  <div><b>30+</b><span data-i="s2"></span></div>
+  <div><b>3</b><span data-i="s3"></span></div>
  </div>
 </div></section>
 
 <section id="works"><div class="wrap">
- <h2 class="rv" data-i="f_h"></h2>
+ <div class="sec-h rv"><p class="eyebrow lt" data-i="e_fac"></p><h2 data-i="f_h"></h2></div>
  <div class="fac rv" style="--i:1">
   <div class="fv">
+   <button class="arr prev" aria-label="Previous">&#8249;</button>
    <div class="s-viewport"><div class="s-track">
     <figure class="fs" data-k="0"><img src="images/facility-injection.jpg" alt="" draggable="false"></figure>
     <figure class="fs" data-k="1"><img src="images/facility-mold-shop.jpg" alt="" draggable="false"></figure>
     <figure class="fs" data-k="2"><img src="images/facility-clean-room.jpg" alt="" draggable="false"></figure>
     <figure class="fs" data-k="3"><img src="images/facility-design.jpg" alt="" draggable="false"></figure>
    </div></div>
-   <button class="arr prev" aria-label="Previous">&#8249;</button><button class="arr next" aria-label="Next">&#8250;</button>
+   <button class="arr next" aria-label="Next">&#8250;</button>
   </div>
   <div class="cap"><div class="cap-in"><h3 id="ft"></h3><p id="fd"></p></div><div id="fdots"></div></div>
  </div>
 </div></section>
 
 <section id="product"><div class="wrap">
- <h2 class="rv" data-i="p_h"></h2>
- <p class="rv sub" style="--i:1" data-i="p_sub"></p>
- <div class="pslider rv" id="ps" style="--i:2">
+ <div class="sec-h rv"><p class="eyebrow" data-i="e_prod"></p><h2 data-i="p_h"></h2><p class="sub" data-i="p_sub"></p></div>
+ <div class="pslider rv" id="ps" style="--i:1">
   <div class="s-viewport"><div class="s-track prod">
-   <article class="pcard" data-k="0" tabindex="0" role="button"><div class="pimg"><img src="images/product-foldable-fork-spoon.jpg" alt="" draggable="false"></div><div class="pb"><h3 data-i="p1"></h3><p data-i="p1d"></p><span class="more" data-i="more"></span></div></article>
-   <article class="pcard" data-k="1" tabindex="0" role="button"><div class="pimg"><img src="images/product-pipet-drop.jpg" alt="" draggable="false"></div><div class="pb"><h3 data-i="p2"></h3><p data-i="p2d"></p><span class="more" data-i="more"></span></div></article>
-   <article class="pcard" data-k="2" tabindex="0" role="button"><div class="pimg"><img src="images/product-pot-urin.jpg" alt="" draggable="false"></div><div class="pb"><h3 data-i="p3"></h3><p data-i="p3d"></p><span class="more" data-i="more"></span></div></article>
-   <article class="pcard" data-k="3" tabindex="0" role="button"><div class="pimg"><img src="images/product-bush-diaphragm.jpg" alt="" draggable="false"></div><div class="pb"><h3 data-i="p4"></h3><p data-i="p4d"></p><span class="more" data-i="more"></span></div></article>
-   <article class="pcard" data-k="4" tabindex="0" role="button"><div class="pimg"><img src="images/product-cover-shoulder.jpg" alt="" draggable="false"></div><div class="pb"><h3 data-i="p5"></h3><p data-i="p5d"></p><span class="more" data-i="more"></span></div></article>
-   <article class="pcard" data-k="5" tabindex="0" role="button"><div class="pimg"><img src="images/product-caps.jpg" alt="" draggable="false"></div><div class="pb"><h3 data-i="p6"></h3><p data-i="p6d"></p><span class="more" data-i="more"></span></div></article>
+   <article class="pcard" data-k="0" tabindex="0" role="button"><div class="pimg"><img src="images/product-foldable-fork-spoon.jpg" alt="" draggable="false"></div><div class="pb"><span class="tag" data-i="pc1"></span><h3 data-i="p1"></h3><p data-i="p1d"></p><span class="more" data-i="more"></span></div></article>
+   <article class="pcard" data-k="1" tabindex="0" role="button"><div class="pimg"><img src="images/product-pipet-drop.jpg" alt="" draggable="false"></div><div class="pb"><span class="tag" data-i="pc2"></span><h3 data-i="p2"></h3><p data-i="p2d"></p><span class="more" data-i="more"></span></div></article>
+   <article class="pcard" data-k="2" tabindex="0" role="button"><div class="pimg"><img src="images/product-pot-urin.jpg" alt="" draggable="false"></div><div class="pb"><span class="tag" data-i="pc3"></span><h3 data-i="p3"></h3><p data-i="p3d"></p><span class="more" data-i="more"></span></div></article>
+   <article class="pcard" data-k="3" tabindex="0" role="button"><div class="pimg"><img src="images/product-bush-diaphragm.jpg" alt="" draggable="false"></div><div class="pb"><span class="tag" data-i="pc4"></span><h3 data-i="p4"></h3><p data-i="p4d"></p><span class="more" data-i="more"></span></div></article>
+   <article class="pcard" data-k="4" tabindex="0" role="button"><div class="pimg"><img src="images/product-cover-shoulder.jpg" alt="" draggable="false"></div><div class="pb"><span class="tag" data-i="pc5"></span><h3 data-i="p5"></h3><p data-i="p5d"></p><span class="more" data-i="more"></span></div></article>
+   <article class="pcard" data-k="5" tabindex="0" role="button"><div class="pimg"><img src="images/product-caps.jpg" alt="" draggable="false"></div><div class="pb"><span class="tag" data-i="pc6"></span><h3 data-i="p6"></h3><p data-i="p6d"></p><span class="more" data-i="more"></span></div></article>
   </div></div>
   <button class="arr prev" aria-label="Previous">&#8249;</button><button class="arr next" aria-label="Next">&#8250;</button>
  </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
- <h2 class="rv" data-i="c_h"></h2>
- <div class="cbox">
+ <div class="sec-h rv"><p class="eyebrow" data-i="e_contact"></p><h2 data-i="c_h"></h2></div>
+ <div class="cbox rv" style="--i:1">
   <div class="addr">
-   <div class="rv" style="--i:1"><h3 data-i="c_f"></h3><p>Jl. Neglasari 2 No. 6, Kel. Ciparigi, Kec. Bogor Utara, Bogor 16157, Jawa Barat, Indonesia<br>+62 251 8665 663</p></div>
-   <div class="rv" style="--i:2"><h3 data-i="c_o"></h3><p>Business Park Kebon Jeruk Blok F2 – 1, Jl. Raya Meruya Ilir No. 88, Jakarta Barat 11620, Indonesia<br>+62 21 5890 1502</p></div>
+   <div><h3 data-i="c_f"></h3><p>Jl. Neglasari 2 No. 6, Kel. Ciparigi, Kec. Bogor Utara, Bogor 16157, Jawa Barat, Indonesia<br>+62 251 8665 663</p></div>
+   <div><h3 data-i="c_o"></h3><p>Business Park Kebon Jeruk Blok F2 – 1, Jl. Raya Meruya Ilir No. 88, Jakarta Barat 11620, Indonesia<br>+62 21 5890 1502</p></div>
   </div>
-  <div class="map rv" style="--i:3"><div class="mtabs"><button type="button" class="on" data-m="f" data-i="c_f"></button><button type="button" data-m="o" data-i="c_o"></button><a id="mlink" href="#" target="_blank" rel="noopener">Google Maps</a></div><iframe id="mframe" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-  <form id="cf" class="cform rv" style="--i:3" novalidate>
+  <div class="map"><div class="mtabs"><button type="button" class="on" data-m="f" data-i="c_f"></button><button type="button" data-m="o" data-i="c_o"></button><a id="mlink" href="#" target="_blank" rel="noopener">Google Maps</a></div><iframe id="mframe" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  <form id="cf" class="cform" novalidate>
    <div class="f"><label for="fn" data-i="fm_n"></label><input id="fn" name="name" autocomplete="name" required><span class="err"></span></div>
    <div class="f"><label for="fe" data-i="fm_e"></label><input id="fe" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
    <div class="f"><label for="fc" data-i="fm_c"></label><input id="fc" name="company" autocomplete="organization"></div>
    <div class="f"><label for="fp" data-i="fm_p"></label><input id="fp" name="phone" type="tel" autocomplete="tel"></div>
    <div class="f full"><label for="fm" data-i="fm_m"></label><textarea id="fm" name="message" required></textarea><span class="err"></span></div>
    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-   <div class="acts full"><button class="btn" type="submit" data-i="fm_s"></button><button class="btn wa" type="button" id="wab" data-i="fm_w"></button><span id="fs" role="status" aria-live="polite"></span></div>
+   <div class="acts full"><button class="btn" type="submit" data-i="fm_s"></button><span id="fs" role="status" aria-live="polite"></span></div>
   </form>
-  <div class="rv" style="--i:4"><a class="btn" href="https://wa.me/6285100147499">WhatsApp +62 851 0014 7499</a><a class="btn ghost" href="mailto:r.darmawan@compotec.net">r.darmawan@compotec.net</a></div>
  </div>
- <footer class="rv" style="--i:4">© PT. Compotec International</footer>
 </div></section>
+
+<footer class="foot"><div class="wrap">
+ <a class="brand f-brand" href="#home" aria-label="Compotec International"><img class="logo-img" src="images/logo.png" alt=""><span class="brand-t">COMPOTEC<i>international</i></span></a>
+ <div class="f-cols">
+  <div><h4 data-i="c_f"></h4><p>Jl. Neglasari 2 No. 6, Kel. Ciparigi, Kec. Bogor Utara, Bogor 16157, Jawa Barat, Indonesia</p></div>
+  <div><h4 data-i="c_o"></h4><p>Business Park Kebon Jeruk Blok F2 – 1, Jl. Raya Meruya Ilir No. 88, Jakarta Barat 11620, Indonesia</p></div>
+  <div><h4 data-i="ft_c"></h4><p><a href="mailto:r.darmawan@compotec.net">r.darmawan@compotec.net</a><br>+62 251 8665 663<br>+62 21 5890 1502</p></div>
+ </div>
+ <div class="f-bot">© <span id="yr">2026</span> PT. Compotec International. <span data-i="ft_r"></span></div>
+</div></footer>
 </main>
 
 <dialog id="pm" aria-labelledby="pmt">
