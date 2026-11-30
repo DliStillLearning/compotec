@@ -48,7 +48,7 @@ sp_l1:'Produsen',sp_v1:'PT. Compotec International (sejak 1994)',sp_l2:'Mutu',sp
 pm_q:'Minta penawaran',pm_w:'Tanya via WhatsApp',q_pre:'Saya ingin meminta penawaran untuk: ',
 c_h:'Hubungi kami',c_f:'Pabrik',c_o:'Kantor',fm_n:'Nama',fm_e:'Email',fm_c:'Perusahaan',fm_p:'Telepon / WhatsApp',fm_m:'Pesan',fm_s:'Kirim pesan',fm_w:'Kirim via WhatsApp',v_req:'Kolom ini wajib diisi.',v_mail:'Masukkan alamat email yang valid.',ok:'Terima kasih. Kami akan segera membalas.',sending:'Mengirim…',fail:'Gagal mengirim. Silakan gunakan WhatsApp atau email.',mail_open:'Membuka aplikasi email Anda…',
 wa_t:'Chat dengan kami',wa_msg:'Halo PT. Compotec International, saya ingin bertanya tentang produk Anda.',wa_prod:'Halo, saya tertarik dengan produk: '}};
-let lang='id';const t=k=>T[lang][k]||'';
+var pie=null;let lang='id';const t=k=>T[lang][k]||'';
 const MQ=matchMedia('(max-width:760px)'),RM=matchMedia('(prefers-reduced-motion:reduce)');
 const main=$('#main'),pm=$('#pm');let pk=0,fk=0;
 
@@ -127,9 +127,28 @@ function setLang(l){lang=l;document.documentElement.lang=l;
  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
  $('#waf').href=`https://wa.me/${WA}?text=${encodeURIComponent(t('wa_msg'))}`;
  setCap(fk,0);if(pm.open)fillPM(pk);
- try{localStorage.setItem('lang',l)}catch(e){}}
+ pie&&pie.sync();try{localStorage.setItem('lang',l)}catch(e){}}
 $$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 let sl='id';try{sl=localStorage.getItem('lang')||'id'}catch(e){}setLang(sl);
+
+/* ===== Pie interaktif: hover / sentuh / keyboard, dan bergerak sendiri saat dibiarkan ===== */
+(()=>{const box=$('#dn');if(!box)return;
+ const segs=$$('#dn .seg'),rows=$$('.leg li'),P=[70,15,10,5],pE=$('#dn-p'),nE=$('#dn-n'),wrap=$('.pr-in');
+ let cur=0,hold=0,vis=1,shown=P[0],raf=0,rt;
+ const tween=to=>{cancelAnimationFrame(raf);if(RM.matches){shown=to;pE.textContent=to+'%';return}
+  const from=shown,t0=performance.now();
+  (function f(n){const k=Math.min(1,(n-t0)/380),e=1-Math.pow(1-k,3);shown=Math.round(from+(to-from)*e);pE.textContent=shown+'%';if(k<1)raf=requestAnimationFrame(f)})(t0)};
+ const show=k=>{cur=k;segs.forEach((s,i)=>s.classList.toggle('on',i===k));rows.forEach((r,i)=>r.classList.toggle('on',i===k));
+  nE.textContent=rows[k].querySelector('span').textContent;wrap.classList.add('hv');tween(P[k])};
+ const pin=k=>{clearTimeout(rt);hold=1;show(k)};
+ const free=()=>{clearTimeout(rt);rt=setTimeout(()=>hold=0,2500)};
+ [...segs,...rows].forEach(el=>{const k=+el.dataset.k;
+  el.addEventListener('mouseenter',()=>pin(k));el.addEventListener('mouseleave',free);
+  el.addEventListener('focus',()=>pin(k));el.addEventListener('blur',free);
+  el.addEventListener('click',()=>{pin(k);free()})});
+ new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(box);
+ setInterval(()=>{if(!hold&&vis&&!document.hidden&&!RM.matches)show((cur+1)%P.length)},2800);
+ pie={sync:()=>show(cur)};show(0)})();
 
 /* ===== Menu, scroll animasi, menu aktif ===== */
 const nav=$('#nav'),links=$$('nav a,.dots a'),secs=$$('section');let last=0,D=1;
