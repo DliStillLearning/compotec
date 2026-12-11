@@ -12,7 +12,7 @@ const MAPEMBED={f:'',o:''};
 
 /* ===== TEKS (EN / ID) – detail produk bisa diedit di sini ===== */
 const T={
-en:{n_home:'Home',e_about:'Company Profile',e_fac:'Facilities',e_prod:'Products',e_contact:'Get in touch',ct_intro:'Send us your product inquiry or drawings and our team will get back to you with a quotation.',ct_t:'Send us a message',c_em:'Email',h_cap:'Injection molding facility, Bogor',
+en:{n_home:'Home',pcta_t:'Need a custom component? We manufacture to your drawings and specifications.',pcta_b:'Contact us',e_about:'Company Profile',e_fac:'Facilities',e_prod:'Products',e_contact:'Get in touch',ct_intro:'Send us your product inquiry or drawings and our team will get back to you with a quotation.',ct_t:'Send us a message',c_em:'Email',h_cap:'Injection molding facility, Bogor',
 ab_k1:'Established',ab_v1:'1994, privately owned',ab_k2:'Business',ab_v2:'Plastic and synthetic rubber components; injection molding and mold making',ab_k3:'Materials',ab_v3:'Commodity, engineering and high-performance plastics; thermoplastic rubber',ab_k4:'Certification',ab_v4:'ISO 9001:2015 · GMP · Halal',ab_k5:'Locations',ab_v5:'Factory in Bogor, office in Jakarta',
 pc1:'Household',pc2:'Healthcare',pc3:'Healthcare',pc4:'Industrial',pc5:'Housing',pc6:'Packaging',ft_c:'Contact',ft_r:'All rights reserved.',n_about:'About Us',n_fac:'Facility',n_prod:'Product',n_contact:'Contact Us',
 h_tag:'Plastic & synthetic rubber components since 1994',h_title:'Precision injection molding, built in Bogor.',h_sub:'From mold design to finished components, we deliver to international quality standards.',h_cta1:'View products',h_cta2:'Contact us',
@@ -30,7 +30,7 @@ sp_l1:'Manufacturer',sp_v1:'PT. Compotec International (since 1994)',sp_l2:'Qual
 pm_q:'Request a quote',pm_w:'Ask via WhatsApp',q_pre:'I would like to request a quotation for: ',
 c_h:'Contact us',c_f:'Factory',c_o:'Office',fm_n:'Name',fm_e:'Email',fm_c:'Company',fm_p:'Phone / WhatsApp',fm_m:'Message',fm_s:'Send message',fm_w:'Send via WhatsApp',v_req:'This field is required.',v_mail:'Enter a valid email address.',ok:'Thank you. We will reply soon.',sending:'Sending…',fail:'Could not send. Please try WhatsApp or email.',mail_open:'Opening your email app…',
 wa_t:'Chat with us',wa_msg:'Hello PT. Compotec International, I would like to inquire about your products.',wa_prod:'Hello, I am interested in: '},
-id:{n_home:'Beranda',e_about:'Profil Perusahaan',e_fac:'Fasilitas',e_prod:'Produk',e_contact:'Hubungi kami',ct_intro:'Kirimkan kebutuhan produk atau gambar Anda, tim kami akan menghubungi Anda dengan penawaran.',ct_t:'Kirim pesan kepada kami',c_em:'Email',h_cap:'Fasilitas injection molding, Bogor',
+id:{n_home:'Beranda',pcta_t:'Butuh komponen sesuai kebutuhan Anda? Kami memproduksi sesuai gambar dan spesifikasi Anda.',pcta_b:'Hubungi kami',e_about:'Profil Perusahaan',e_fac:'Fasilitas',e_prod:'Produk',e_contact:'Hubungi kami',ct_intro:'Kirimkan kebutuhan produk atau gambar Anda, tim kami akan menghubungi Anda dengan penawaran.',ct_t:'Kirim pesan kepada kami',c_em:'Email',h_cap:'Fasilitas injection molding, Bogor',
 ab_k1:'Berdiri',ab_v1:'1994, kepemilikan saham pribadi',ab_k2:'Bidang usaha',ab_v2:'Komponen plastik dan karet sintetis; injection molding dan pembuatan mold',ab_k3:'Material',ab_v3:'Plastik komoditas, teknik dan performa tinggi; karet termoplastik',ab_k4:'Sertifikasi',ab_v4:'ISO 9001:2015 · GMP · Halal',ab_k5:'Lokasi',ab_v5:'Pabrik di Bogor, kantor di Jakarta',
 pc1:'Rumah tangga',pc2:'Kesehatan',pc3:'Kesehatan',pc4:'Industri',pc5:'Housing',pc6:'Kemasan',ft_c:'Kontak',ft_r:'Hak cipta dilindungi.',n_about:'Tentang Kami',n_fac:'Fasilitas',n_prod:'Produk',n_contact:'Kontak',
 h_tag:'Komponen plastik & karet sintetis sejak 1994',h_title:'Injection molding presisi, dari Bogor.',h_sub:'Dari desain mold hingga komponen jadi, kami memasok dengan standar kualitas internasional.',h_cta1:'Lihat produk',h_cta2:'Hubungi kami',
@@ -124,6 +124,7 @@ if(yt){yt.querySelector('.vid-btn').addEventListener('click',()=>{const f=docume
 function setLang(l){lang=l;document.documentElement.lang=l;
  $$('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(v)e.textContent=v});
  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ $$('.dots a').forEach((a,i)=>a.dataset.label=$$('nav a')[i].textContent);
  $('#waf').href=`https://wa.me/${WA}?text=${encodeURIComponent(t('wa_msg'))}`;
  setCap(fk,0);if(pm.open)fillPM(pk);
  pie&&pie.sync();try{localStorage.setItem('lang',l)}catch(e){}}
